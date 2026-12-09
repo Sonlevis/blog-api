@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: blog
+  profiles:
+    default: dev # không chỉ định profile thì chạy dev
+  jpa:
+    open-in-view: false
+  data:
+    web:
+      pageable:
+        max-page-size: 50 # client xin size lớn hơn thì chỉ trả tối đa 50
+
+jwt:
+  expiration-ms: 3600000 # 1 giờ
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health # chỉ mở health, không mở endpoint nào khác
