@@ -18,3 +18,5 @@ admin:
 
 app:
   seed-reader: true # tạo thêm tài khoản reader để thử lỗi 403
+cors:
+  allowed-origins: http://localhost:5173 # địa chỉ frontend React (Vite)
