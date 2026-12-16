@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.blog.dto.PageResponseDTO;
@@ -33,9 +34,10 @@ public class PostController {
 
     @GetMapping
     public ResponseEntity<PageResponseDTO<PostSummaryDTO>> getAllPost(
+            @RequestParam(required = false) String keyword,
             @ParameterObject @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
 
-        return ResponseEntity.ok(postService.getAllPost(pageable));
+        return ResponseEntity.ok(postService.getAllPost(keyword, pageable));
     }
 
     @GetMapping("/{id}")

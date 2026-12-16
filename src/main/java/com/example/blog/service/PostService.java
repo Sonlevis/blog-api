@@ -26,10 +26,14 @@ public class PostService {
 
     private static final int EXCERPT_LENGTH = 150;
 
-    public PageResponseDTO<PostSummaryDTO> getAllPost(Pageable pageable) {
-        Page<PostSummaryDTO> page = postRepository.findAll(pageable)
-                .map(this::toSummaryDTO);
-        return PageResponseDTO.from(page);
+    public PageResponseDTO<PostSummaryDTO> getAllPost(String keyword, Pageable pageable) {
+        Page<Post> posts;
+        if (keyword == null || keyword.isBlank()) {
+            posts = postRepository.findAll(pageable);
+        } else {
+            posts = postRepository.findByTitleContainingIgnoreCase(keyword.trim(), pageable);
+        }
+        return PageResponseDTO.from(posts.map(this::toSummaryDTO));
     }
 
     public PostResponseDTO getPostById(Long id) {

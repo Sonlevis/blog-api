@@ -112,7 +112,7 @@ public class PostServiceTest {
         when(postRepository.findAll(pageable))
                 .thenReturn(new PageImpl<>(List.of(longPost, shortPost), pageable, 2));
 
-        PageResponseDTO<PostSummaryDTO> result = postService.getAllPost(pageable);
+        PageResponseDTO<PostSummaryDTO> result = postService.getAllPost(null, pageable);
 
         assertThat(result.totalElements()).isEqualTo(2);
         assertThat(result.content()).hasSize(2);
