@@ -68,6 +68,5 @@ Cần đặt các biến môi trường:
 
 ## Hướng phát triển
 
-- Frontend React
 - Gắn tag cho bài viết
 - Cho khách sửa, xóa bình luận của mình
