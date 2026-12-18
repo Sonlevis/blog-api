@@ -2,6 +2,10 @@
 
 REST API cho một blog cá nhân: admin quản lý bài viết, khách đọc bài và gửi bình luận mà không cần đăng nhập.
 
+**Demo:** https://blog-web-delta-sooty.vercel.app (backend chạy trên gói miễn phí, lần đầu mở có thể chờ khoảng 1 phút)
+**API chạy trên:** https://blog-api-ge1e.onrender.com
+**Frontend:** [blog-web](https://github.com/Sonlevis/blog-web)
+
 ## Tính năng
 
 - Đăng nhập bằng JWT, phân quyền ADMIN
@@ -14,7 +18,7 @@ REST API cho một blog cá nhân: admin quản lý bài viết, khách đọc b
 
 ## Công nghệ
 
-Java 21, Spring Boot 4, Spring Security (JWT), Spring Data JPA, PostgreSQL, H2 (test), Maven, springdoc (Swagger), Lombok
+Java 21, Spring Boot 4, Spring Security (JWT), Spring Data JPA, PostgreSQL, H2 (test), Maven, Docker, springdoc (Swagger), Lombok
 
 ## Chạy thử (dev)
 
@@ -60,11 +64,20 @@ java -jar target/blog-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod
 
 Cần đặt các biến môi trường:
 
-| Biến                             | Ý nghĩa                         |
-| -------------------------------- | ------------------------------- |
-| DB_URL, DB_USERNAME, DB_PASSWORD | Kết nối PostgreSQL              |
-| JWT_SECRET                       | Khóa ký JWT (tối thiểu 32 byte) |
-| ADMIN_USERNAME, ADMIN_PASSWORD   | Tài khoản admin đầu tiên        |
+| Biến                             | Ý nghĩa                            |
+| -------------------------------- | ---------------------------------- |
+| DB_URL, DB_USERNAME, DB_PASSWORD | Kết nối PostgreSQL                 |
+| JWT_SECRET                       | Khóa ký JWT (tối thiểu 32 byte)    |
+| CORS_ALLOWED_ORIGINS             | Địa chỉ frontend được phép gọi API |
+| ADMIN_USERNAME, ADMIN_PASSWORD   | Tài khoản admin đầu tiên           |
+
+## Triển khai
+
+- Database: PostgreSQL trên [Neon](https://neon.com)
+- Backend: Docker trên [Render](https://render.com) (gói miễn phí, tự ngủ sau 15 phút không có người dùng)
+- Frontend: [Vercel](https://vercel.com)
+
+Mật khẩu và khóa bí mật chỉ đặt qua biến môi trường trên Render, không có trong code.
 
 ## Hướng phát triển
 
